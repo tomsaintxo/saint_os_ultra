@@ -856,3 +856,34 @@ footer a:hover{color:var(--fg)}
   opacity:0 !important;
 }
 #heroVideo{pointer-events:none;background:#000 url("assets/hero-poster.jpg") center/cover no-repeat}
+
+
+/* =========================================
+   ENTER PAGE: mailing list + platform buttons
+========================================= */
+.intro-signup{width:min(400px,100%);margin-top:30px;text-align:left}
+.intro-signup-label{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#8a8a8a;margin-bottom:9px;text-align:center}
+.intro-signup .signal-fields{padding:4px 4px 4px 14px;background:rgba(0,0,0,.6);border-color:#3a3a3a}
+.intro-signup .formkit-input{font-size:12px;padding:9px 0}
+.intro-signup .signal-submit>span{padding:10px 16px}
+.intro-signup .formkit-alert{margin:0 0 8px;font-size:10px}
+
+.intro-socials{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.intro-socials a{width:34px;height:34px;display:grid;place-items:center;background:#000;border:1px solid #2e2e2e;transition:border-color .15s,transform .15s}
+.intro-socials img{width:16px;height:16px;display:block}
+.intro-socials a:focus-visible{border-color:#fff;outline:none}
+.intro-socials a:active{border-color:var(--red)}
+@media (hover:hover){.intro-socials a:hover{border-color:#fff;transform:translateY(-2px)}}
+
+@media (max-width:800px){
+  .intro-signup{margin-top:24px}
+  /* keep the box and button on one line on the enter page */
+  .intro-signup .signal-fields{flex-wrap:nowrap;padding:4px 4px 4px 12px}
+  .intro-signup .formkit-input{flex-basis:auto;font-size:16px;padding:8px 0;letter-spacing:.04em}
+  .intro-signup .signal-submit{width:auto}
+  .intro-socials{gap:7px;margin-top:18px}
+  .intro-socials a{width:36px;height:36px}
+}
+@media (max-height:640px){
+  .intro-signup{margin-top:16px}.intro-socials{margin-top:12px}
+}

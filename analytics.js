@@ -35,6 +35,11 @@
       return send('enter', 'Pressed ENTER');
     }
 
+    if ((a = t.closest('.intro-socials a'))) {
+      var name = a.dataset.platform || 'platform';
+      return send('social/' + slug(name) + '-enter-page', 'Social (enter page): ' + name);
+    }
+
     if ((a = t.closest('.channels-list a'))) {
       var platform = a.textContent.replace(/^\s*\d+/, '').trim();
       return send('social/' + slug(platform), 'Social: ' + platform);
