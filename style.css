@@ -1035,11 +1035,24 @@ footer a:hover{color:var(--fg)}
 }
 
 
-/* v3: latest-release hover preview + centred blocks */
-.latest-art{position:relative}
-.latest-playing{position:absolute;left:12px;bottom:12px;padding:6px 9px;background:rgba(0,0,0,.75);border:1px solid var(--red);color:#f3f3f3;font:700 9px "IBM Plex Mono",monospace;letter-spacing:.18em;opacity:0;transition:opacity .2s}
-.latest-art.is-playing{border-color:var(--red)}
-.latest-art.is-playing .latest-playing{opacity:1}
-.latest-art.is-playing img{filter:none;transform:scale(1.03)}
+/* v3: latest-release artwork animates exactly like the MUSIC releases:
+   rests turned away, small and faded; on hover it swings to face you
+   at full size with a light sheen sweeping across. */
+.latest-grid{perspective:1600px}
+.latest-art{
+  position:relative;
+  border:1px solid var(--line);
+  box-shadow:0 50px 110px rgba(0,0,0,.5);
+  transform:rotateY(-17deg) scale(.82);
+  opacity:.38;
+  transition:.35s;
+}
+.latest-art img{filter:none;transition:none}
+.latest-art:after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.1) 50%,transparent 57%);transform:translateX(-80%);pointer-events:none}
+.latest-art:hover,.latest-art.is-playing{transform:rotateY(0deg) scale(1);opacity:1}
+.latest-art:hover:after{animation:sheen .8s ease}
+@media (hover:hover){.latest-art:hover img{transform:none;filter:none}}
+/* phones: no hover, so show it like the releases do on phones */
+html.touch .latest-art{transform:none;opacity:.9}
 
 .latest-grid,.store-grid,.store-foot,.updates{margin-left:auto;margin-right:auto}
