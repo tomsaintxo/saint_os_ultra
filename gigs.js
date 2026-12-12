@@ -67,12 +67,38 @@
     return a;
   }
 
-  function render(events) {
+  /* ---------- upcoming / past ---------- */
+
+  var data = { upcoming: null, past: null };
+  var view = 'upcoming';
+  var tabs = box.querySelectorAll('.gig-tab');
+
+  function pastLink(event) {
+    var a = el('a', 'gig-cta is-past');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.href = event.url || PROFILE;
+    a.textContent = '[ LOGGED ]';
+    return a;
+  }
+
+  function render() {
+
+    var events = data[view];
 
     list.textContent = '';
+    box.classList.toggle('is-past', view === 'past');
+
+    if (events === null) {
+      status.textContent = 'SCANNING FOR SIGNALS…';
+      box.classList.add('is-empty');
+      return;
+    }
 
     if (!events.length) {
-      status.textContent = 'NO SIGNALS SCHEDULED // TRACK TO BE ALERTED';
+      status.textContent = view === 'past'
+        ? 'NO PAST SIGNALS LOGGED'
+        : 'NO SIGNALS SCHEDULED // TRACK TO BE ALERTED';
       box.classList.add('is-empty');
       return;
     }
@@ -87,52 +113,72 @@
       row.appendChild(el('span', 'gig-date', shortDate(event.datetime)));
       row.appendChild(el('span', 'gig-place', place(venue)));
       row.appendChild(el('span', 'gig-venue', up(event.title && !venue.name ? event.title : venue.name)));
-      row.appendChild(ticketLink(event));
+      row.appendChild(view === 'past' ? pastLink(event) : ticketLink(event));
 
       list.appendChild(row);
     });
 
     status.textContent =
-      events.length + (events.length === 1 ? ' SIGNAL' : ' SIGNALS') + ' DETECTED';
+      events.length + (events.length === 1 ? ' SIGNAL' : ' SIGNALS') +
+      (view === 'past' ? ' LOGGED' : ' DETECTED');
+  }
 
-    /* Radar shows the next show */
-    var next = events[0];
+  function radar() {
+    var next = (data.upcoming || [])[0];
+    if (!next) return;
     var nv = next.venue || {};
-
     if (city) city.textContent = up(nv.city || 'LOCATION LOCKED');
     if (headline) headline.textContent = 'NEXT SIGNAL // ' + shortDate(next.datetime);
     if (detail) detail.textContent = up(nv.name || 'VENUE LOCKED');
   }
 
-  function fail() {
-    status.textContent = 'SIGNAL LOST // SEE BANDSINTOWN FOR DATES';
-    box.classList.add('is-empty');
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      view = tab.dataset.view;
+      Array.prototype.forEach.call(tabs, function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  function load(which) {
+    var url =
+      'https://rest.bandsintown.com/artists/' +
+      encodeURIComponent(ARTIST) +
+      '/events?app_id=' + encodeURIComponent(APP_ID) +
+      '&date=' + which;
+
+    return fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Bandsintown ' + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error('Unexpected response');
+        var events = list
+          .filter(function (e) { return e && e.datetime; })
+          .sort(function (a, b) {
+            /* upcoming: soonest first. past: most recent first */
+            var up = a.datetime < b.datetime ? -1 : 1;
+            return which === 'past' ? -up : up;
+          });
+        data[which] = events;
+      });
   }
 
-  var url =
-    'https://rest.bandsintown.com/artists/' +
-    encodeURIComponent(ARTIST) +
-    '/events?app_id=' + encodeURIComponent(APP_ID) +
-    '&date=upcoming';
-
-  fetch(url, { headers: { Accept: 'application/json' } })
-    .then(function (r) {
-      if (!r.ok) throw new Error('Bandsintown ' + r.status);
-      return r.json();
-    })
-    .then(function (data) {
-
-      if (!Array.isArray(data)) throw new Error('Unexpected response');
-
-      var events = data
-        .filter(function (e) { return e && e.datetime; })
-        .sort(function (a, b) { return a.datetime < b.datetime ? -1 : 1; });
-
-      render(events);
-    })
+  load('upcoming')
+    .then(function () { radar(); if (view === 'upcoming') render(); })
     .catch(function (error) {
       console.warn('LIVE DATES:', error);
-      fail();
+      status.textContent = 'SIGNAL LOST // SEE BANDSINTOWN FOR DATES';
+      box.classList.add('is-empty');
     });
+
+  load('past')
+    .then(function () { if (view === 'past') render(); })
+    .catch(function () { data.past = []; if (view === 'past') render(); });
 
 })();

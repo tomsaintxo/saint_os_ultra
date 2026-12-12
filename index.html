@@ -128,6 +128,8 @@
         <a href="https://www.youtube.com/@tomsaintxo" target="_blank" rel="noopener" title="YouTube" aria-label="Tom Saint on YouTube" data-platform="YouTube"><img src="assets/icons/youtube.svg" alt="" width="16" height="16"></a>
         <a href="https://open.spotify.com/artist/6tatWnZ4nH8Cpivd2uXKJn" target="_blank" rel="noopener" title="Spotify" aria-label="Tom Saint on Spotify" data-platform="Spotify"><img src="assets/icons/spotify.svg" alt="" width="16" height="16"></a>
         <a href="https://music.apple.com/us/artist/tom-saint/1512234493" target="_blank" rel="noopener" title="Apple Music" aria-label="Tom Saint on Apple Music" data-platform="Apple Music"><img src="assets/icons/applemusic.svg" alt="" width="16" height="16"></a>
+        <a href="https://tidal.com/artist/17811152" target="_blank" rel="noopener" title="TIDAL" aria-label="Tom Saint on TIDAL" data-platform="TIDAL"><img src="assets/icons/tidal.svg" alt="" width="16" height="16"></a>
+        <a href="https://www.deezer.com/artist/81744622" target="_blank" rel="noopener" title="Deezer" aria-label="Tom Saint on Deezer" data-platform="Deezer"><img src="assets/icons/deezer.svg" alt="" width="16" height="16"></a>
         <a href="https://tomsaint.bandcamp.com/" target="_blank" rel="noopener" title="Bandcamp" aria-label="Tom Saint on Bandcamp" data-platform="Bandcamp"><img src="assets/icons/bandcamp.svg" alt="" width="16" height="16"></a>
         <a href="https://soundcloud.com/tomsaintxo" target="_blank" rel="noopener" title="SoundCloud" aria-label="Tom Saint on SoundCloud" data-platform="SoundCloud"><img src="assets/icons/soundcloud.svg" alt="" width="16" height="16"></a>
         <a href="https://x.com/tomsaintxo" target="_blank" rel="noopener" title="X" aria-label="Tom Saint on X" data-platform="X"><img src="assets/icons/x.svg" alt="" width="16" height="16"></a>
@@ -154,7 +156,9 @@
         <a href="#music">MUSIC</a>
         <a href="#video">VIDEO</a>
         <a href="#live">LIVE</a>
-        <a href="#confess">CONFESS</a>
+        <a href="#store">STORE</a>
+        <a href="#updates">NEWS</a>
+        <a href="#confess" class="nav-confess">CONFESS</a>
       </nav>
 
       <button id="muteBtn" class="tiny" style="display:none;">AUDIO: OFF</button>
@@ -175,6 +179,49 @@
         <pre><span id="typedIntroText"></span><span class="ti-cursor" aria-hidden="true"></span></pre>
       </div>
     </section>
+
+    <!-- LATEST RELEASE spotlight.
+         To feature a new release: change the artwork, title, date and links below. -->
+    <div id="latest" class="section latest">
+      <div class="section-title">
+        <div>00 // NOW</div>
+        <h2>LATEST</h2>
+        <small>TRANSMISSION RECEIVED // 06.11.26</small>
+      </div>
+
+      <div class="latest-grid">
+        <a class="latest-art" href="https://arsontheory.vyd.co/TomSaintBassline" target="_blank" rel="noopener" data-track="latest-art">
+          <img src="assets/bassline.jpg" alt="Bassline artwork">
+        </a>
+
+        <div class="latest-copy">
+          <div class="latest-kicker">&gt; NEW SINGLE // OUT NOW</div>
+          <h3>BASSLINE</h3>
+          <p class="latest-meta">TOM SAINT // RELEASED 06.11.26</p>
+
+          <div class="latest-actions">
+            <a class="btn-solid" href="https://arsontheory.vyd.co/TomSaintBassline" target="_blank" rel="noopener" data-track="latest-listen">[ LISTEN NOW ]</a>
+            <a class="btn-line" href="https://youtu.be/O2lzdsrgJ1w" target="_blank" rel="noopener" data-track="latest-video">[ WATCH VIDEO ]</a>
+            <a class="btn-line" href="#store" data-track="latest-merch">[ MERCH ]</a>
+          </div>
+
+          <!-- NEXT RELEASE countdown + pre-save. Hidden until switched on:
+               set data-on="true", the date (YYYY-MM-DD), the title and the pre-save link. -->
+          <div id="nextDrop" class="next-drop" hidden
+               data-on="false"
+               data-date="2027-01-23"
+               data-title="NEW SINGLE"
+               data-presave="">
+            <div class="next-head">&gt; NEXT TRANSMISSION</div>
+            <div class="next-row">
+              <b id="nextTitle">NEW SINGLE</b>
+              <span id="nextCountdown">--D --H --M</span>
+              <a id="nextPresave" class="btn-line" href="#" target="_blank" rel="noopener" data-track="presave">[ PRE-SAVE ]</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
 
 
@@ -350,6 +397,10 @@
 
         <div class="gig-head">
           <span>&gt; SIGNAL LOG</span>
+          <span class="gig-tabs" role="tablist">
+            <button type="button" class="gig-tab is-on" data-view="upcoming" role="tab" aria-selected="true">UPCOMING</button>
+            <button type="button" class="gig-tab" data-view="past" role="tab" aria-selected="false">PAST</button>
+          </span>
           <span id="gigStatus">SCANNING FOR SIGNALS…</span>
         </div>
 
@@ -361,6 +412,80 @@
         </div>
       </div>
     </section>
+
+    <!-- STORE (Bandcamp). Prices are typed in here:
+         if you change a price or sell out on Bandcamp, update it here too. -->
+    <div id="store" class="section store-section">
+      <div class="section-title">
+        <div>04 // SUPPLY</div>
+        <h2>STORE</h2>
+        <small>OFFICIAL MERCH // SHIPPED VIA BANDCAMP</small>
+      </div>
+
+      <div class="store-grid">
+        <a class="store-item" href="https://tomsaint.bandcamp.com/merch/tom-saint-24-s-double-sided" target="_blank" rel="noopener" data-item="TOM SAINT '24 S // DOUBLE SIDED">
+          <div class="store-img"><img src="https://f4.bcbits.com/img/0035340592_10.jpg" alt="Tom Saint '24 S Double Sided" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="store-copy">
+            <span>ITEM_001</span>
+            <b>TOM SAINT '24 S // DOUBLE SIDED</b>
+            <div class="store-buy"><em>£10</em><i>[ BUY ↗ ]</i></div>
+          </div>
+        </a>
+        <a class="store-item" href="https://tomsaint.bandcamp.com/merch/tom-saint-logo-t-shirt-white" target="_blank" rel="noopener" data-item="LOGO T-SHIRT // WHITE">
+          <div class="store-img"><img src="https://f4.bcbits.com/img/0033723227_10.jpg" alt="Tom Saint Logo T-Shirt (White)" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="store-copy">
+            <span>ITEM_002</span>
+            <b>LOGO T-SHIRT // WHITE</b>
+            <div class="store-buy"><em>£15</em><i>[ BUY ↗ ]</i></div>
+          </div>
+        </a>
+        <a class="store-item is-sold" href="https://tomsaint.bandcamp.com/merch/tom-saint-logo-t-shirt-black" target="_blank" rel="noopener" data-item="LOGO T-SHIRT // BLACK">
+          <div class="store-img"><img src="https://f4.bcbits.com/img/0033723221_10.jpg" alt="Tom Saint Logo T-Shirt (Black)" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="store-copy">
+            <span>ITEM_003</span>
+            <b>LOGO T-SHIRT // BLACK</b>
+            <div class="store-buy"><em>SOLD OUT</em><i>[ SOLD OUT ]</i></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="store-foot">
+        <a href="https://tomsaint.bandcamp.com/merch" target="_blank" rel="noopener" data-item="full-store">[ FULL STORE ON BANDCAMP ↗ ]</a>
+        <span>MUSIC, DOWNLOADS + MERCH</span>
+      </div>
+    </div>
+
+    <!-- UPDATES. Newest at the top; add a new line for each announcement. -->
+    <div id="updates" class="section updates-section">
+      <div class="section-title">
+        <div>05 // LOG</div>
+        <h2>NEWS</h2>
+        <small>ALL TRANSMISSIONS, IN ORDER</small>
+      </div>
+
+      <div class="updates">
+        <div class="gig-head"><span>&gt; UPDATES</span><span>LATEST FIRST</span></div>
+        <ol class="update-list" id="updateList">
+          <li class="update"><a href="https://www.bandsintown.com/a/15674764" target="_blank" rel="noopener"><time>10.12.26</time><span class="update-type">LIVE</span><span class="update-text">THE CRAUFURD ARMS // MILTON KEYNES</span><i>↗</i></a></li>
+          <li class="update"><a href="https://www.bandsintown.com/a/15674764" target="_blank" rel="noopener"><time>19.11.26</time><span class="update-type">LIVE</span><span class="update-text">GOTHHEARTTHROB // SECRET DJ SET // LOCATION LOCKED</span><i>↗</i></a></li>
+          <li class="update"><a href="#channels"><time>11.11.26</time><span class="update-type">SIGNAL</span><span class="update-text">GOTHHEARTTHROB.COM 2.0 ONLINE // LIVE DATES, PRESS KIT, MAILING LIST</span><i>↗</i></a></li>
+          <li class="update"><a href="https://arsontheory.vyd.co/TomSaintBassline" target="_blank" rel="noopener"><time>06.11.26</time><span class="update-type">RELEASE</span><span class="update-text">BASSLINE // NEW SINGLE + VIDEO OUT NOW</span><i>↗</i></a></li>
+          <li class="update"><a href="https://song.link/https://open.spotify.com/track/2grrPOsTWO76lfotjYRg3S" target="_blank" rel="noopener"><time>25.09.26</time><span class="update-type">RELEASE</span><span class="update-text">SHRINE SONG (TOM SAINT REMIX)</span><i>↗</i></a></li>
+          <li class="update"><a href="https://arsontheory.vyd.co/DiamondBezel" target="_blank" rel="noopener"><time>29.07.26</time><span class="update-type">RELEASE</span><span class="update-text">DIAMOND BEZEL</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/970619021" target="_blank" rel="noopener"><time>15.05.26</time><span class="update-type">RELEASE</span><span class="update-text">FLY BACK TO ME</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/966299811" target="_blank" rel="noopener"><time>01.05.26</time><span class="update-type">RELEASE</span><span class="update-text">HELLCAT (GOTH&lt;3THROB MIX)</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/961399401" target="_blank" rel="noopener"><time>17.04.26</time><span class="update-type">RELEASE</span><span class="update-text">TWENTY FIVE (GOTH&lt;3THROB MIX)</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/949746371" target="_blank" rel="noopener"><time>03.04.26</time><span class="update-type">RELEASE</span><span class="update-text">S.E.X (GOTH&lt;3THROB MIX)</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://open.spotify.com/track/6ivNTSiFCtyjecm4nGHIjL" target="_blank" rel="noopener"><time>06.02.26</time><span class="update-type">RELEASE</span><span class="update-text">FATAL ATTRACTION</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/878031202" target="_blank" rel="noopener"><time>19.12.25</time><span class="update-type">RELEASE</span><span class="update-text">THE MAN, THE MYTH, THE LEGEND</span><i>↗</i></a></li>
+          <li class="update is-older"><a href="https://song.link/https://www.deezer.com/album/824243881" target="_blank" rel="noopener"><time>08.10.25</time><span class="update-type">RELEASE</span><span class="update-text">SAINT // EP</span><i>↗</i></a></li>
+        </ol>
+        <div class="gig-foot">
+          <button type="button" id="olderBtn" class="updates-more">[ LOAD OLDER TRANSMISSIONS ]</button>
+          <span>FULL HISTORY ON <a href="https://www.deezer.com/artist/81744622" target="_blank" rel="noopener">DEEZER</a> / <a href="https://open.spotify.com/artist/6tatWnZ4nH8Cpivd2uXKJn" target="_blank" rel="noopener">SPOTIFY</a></span>
+        </div>
+      </div>
+    </div>
 
     <!-- Archive -->
     <section id="archive" class="section hidden">
@@ -460,9 +585,11 @@
           <a href="https://www.youtube.com/@tomsaintxo" target="_blank" rel="noopener"><span>03</span>YOUTUBE</a>
           <a href="https://open.spotify.com/artist/6tatWnZ4nH8Cpivd2uXKJn" target="_blank" rel="noopener"><span>04</span>SPOTIFY</a>
           <a href="https://music.apple.com/us/artist/tom-saint/1512234493" target="_blank" rel="noopener"><span>05</span>APPLE MUSIC</a>
-          <a href="https://tomsaint.bandcamp.com/" target="_blank" rel="noopener"><span>06</span>BANDCAMP</a>
-          <a href="https://soundcloud.com/tomsaintxo" target="_blank" rel="noopener"><span>07</span>SOUNDCLOUD</a>
-          <a href="https://x.com/tomsaintxo" target="_blank" rel="noopener"><span>08</span>X</a>
+          <a href="https://tidal.com/artist/17811152" target="_blank" rel="noopener"><span>06</span>TIDAL</a>
+          <a href="https://www.deezer.com/artist/81744622" target="_blank" rel="noopener"><span>07</span>DEEZER</a>
+          <a href="https://tomsaint.bandcamp.com/" target="_blank" rel="noopener"><span>08</span>BANDCAMP</a>
+          <a href="https://soundcloud.com/tomsaintxo" target="_blank" rel="noopener"><span>09</span>SOUNDCLOUD</a>
+          <a href="https://x.com/tomsaintxo" target="_blank" rel="noopener"><span>10</span>X</a>
         </nav>
 
         <div class="channels-contact">
@@ -485,10 +612,40 @@
     </script>
 
     <footer>
-      <span>© 2026 TOM SAINT // SAINT_OS // <a href="press.html">PRESS KIT</a></span>
+      <span>© 2026 TOM SAINT // SAINT_OS // <a href="press.html">PRESS KIT</a> // <a href="privacy.html">PRIVACY</a></span>
       <span>ALL SIGNALS TERMINATE HERE.</span>
     </footer>
   </main>
+
+  <!-- One-time mailing-list pop-up (see popup.js) -->
+  <div id="signalPopup" class="signal-popup" hidden role="dialog" aria-modal="false" aria-labelledby="popupTitle">
+    <div class="terminal-bar">
+      <span id="popupTitle">INCOMING_TRANSMISSION.EXE</span>
+      <button type="button" id="popupClose" aria-label="Close">[ X ]</button>
+    </div>
+    <div class="popup-body">
+      <p>&gt; NEW MUSIC, LIVE DATES AND SECRET DROPS.</p>
+      <p>&gt; FIRST TO KNOW. NO SPAM.</p>
+      <form action="https://app.kit.com/forms/10176229/subscriptions"
+            class="seva-form formkit-form signal-form popup-form"
+            method="post"
+            data-sv-form="10176229"
+            data-uid="c130d5cdf3"
+            data-format="inline"
+            data-version="5"
+            data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"SIGNAL RECEIVED. CHECK YOUR INBOX TO CONFIRM.","redirect_url":""},"powered_by":{"show":false},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""}},"version":"5"}'>
+        <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+        <div data-element="fields" class="seva-fields formkit-fields signal-fields">
+          <input id="popupEmail" class="formkit-input" name="email_address" aria-label="Email address" placeholder="YOUR EMAIL" required type="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+          <button data-element="submit" class="formkit-submit signal-submit">
+            <div class="formkit-spinner"><div></div><div></div><div></div></div>
+            <span>JOIN</span>
+          </button>
+        </div>
+      </form>
+      <small>UNSUBSCRIBE ANY TIME // <a href="privacy.html">PRIVACY</a></small>
+    </div>
+  </div>
 
   <!-- Interaction FX -->
   <div id="holdFx" class="holdfx">
@@ -603,6 +760,7 @@
   </script>
 
   <script src="gigs.js" defer></script>
+  <script src="extras.js" defer></script>
 
   <!-- Visitor stats: https://gothheartthrob.goatcounter.com (no cookies) -->
   <script src="analytics.js"></script>

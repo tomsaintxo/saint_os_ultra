@@ -887,3 +887,129 @@ footer a:hover{color:var(--fg)}
 @media (max-height:640px){
   .intro-signup{margin-top:16px}.intro-socials{margin-top:12px}
 }
+
+
+/* =========================================
+   v3: LATEST RELEASE SPOTLIGHT
+========================================= */
+.latest{position:relative;z-index:2}
+.latest-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center;max-width:1100px}
+.latest-art{display:block;border:1px solid #2a2a2a;overflow:hidden;aspect-ratio:1;background:#0a0a0a}
+.latest-art img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05);transition:transform .5s,filter .5s}
+.latest-kicker{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.22em;color:var(--red);margin-bottom:14px}
+.latest-copy h3{margin:0;font-weight:900;font-size:clamp(48px,8vw,120px);letter-spacing:-.06em;line-height:.85}
+.latest-meta{margin:16px 0 30px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#8a8a8a}
+.latest-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-solid,.btn-line{display:inline-block;font:700 11px "IBM Plex Mono",monospace;letter-spacing:.18em;padding:14px 18px;border:1px solid #f3f3f3;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.btn-solid{background:#f3f3f3;color:#020202}
+.btn-line{background:rgba(0,0,0,.5);color:#f3f3f3;border-color:#555}
+.btn-solid:active,.btn-line:active{background:var(--red);border-color:var(--red);color:#fff}
+@media (hover:hover){
+  .btn-solid:hover,.btn-line:hover{background:var(--red);border-color:var(--red);color:#fff}
+  .latest-art:hover img{transform:scale(1.03);filter:none}
+}
+.next-drop{margin-top:30px;border:1px solid #2a2a2a;padding:14px 16px;background:rgba(0,0,0,.45)}
+.next-head{font:500 9px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#777;margin-bottom:10px}
+.next-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.14em}
+.next-row #nextCountdown{color:var(--red);font-variant-numeric:tabular-nums}
+.next-row .btn-line{padding:10px 14px;font-size:10px}
+
+/* =========================================
+   v3: STORE
+========================================= */
+.store-section{position:relative;z-index:2}
+.store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px}
+.store-item{display:block;border:1px solid #1d1d1d;background:rgba(0,0,0,.55);transition:border-color .15s}
+.store-img{aspect-ratio:1;overflow:hidden;background:#0a0a0a;border-bottom:1px solid #1d1d1d}
+.store-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.store-copy{padding:14px 16px 16px;font-family:"IBM Plex Mono",monospace}
+.store-copy span{display:block;font-size:9px;letter-spacing:.16em;color:#555}
+.store-copy b{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.14em;color:#f3f3f3}
+.store-buy{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:11px;letter-spacing:.16em}
+.store-buy em{font-style:normal;color:#cfcfcf}
+.store-buy i{font-style:normal;font-weight:700;color:#f3f3f3}
+.store-item.is-sold{opacity:.5}
+.store-item.is-sold .store-buy i{text-decoration:line-through;color:#777}
+.store-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;max-width:1100px;margin-top:22px;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#666}
+.store-foot a{color:#cfcfcf;font-weight:600;font-size:11px}
+.store-item:active{border-color:var(--red)}
+@media (hover:hover){
+  .store-item:not(.is-sold):hover{border-color:#f3f3f3}
+  .store-item:not(.is-sold):hover .store-img img{transform:scale(1.04)}
+  .store-item:not(.is-sold):hover .store-buy i,.store-foot a:hover{color:var(--red)}
+}
+
+/* =========================================
+   v3: NEWS / UPDATES LOG
+========================================= */
+.updates-section{position:relative;z-index:2}
+.updates{border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;max-width:1100px}
+.update-list{list-style:none;margin:0;padding:0}
+.update a{display:grid;grid-template-columns:96px 90px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 18px;border-bottom:1px solid #1d1d1d;font-size:12px;letter-spacing:.12em;color:#cfcfcf}
+.update time{color:#f3f3f3;font-weight:600}
+.update-type{font-size:9px;letter-spacing:.18em;color:#777}
+.update-text{color:#e6e6e6}
+.update i{font-style:normal;color:#555}
+.update.is-older{display:none}
+.update-list.show-older .update.is-older{display:block}
+.updates-more{background:none;border:0;padding:0;color:#cfcfcf;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.16em;cursor:pointer}
+.updates .gig-foot a{color:#cfcfcf}
+.update a:active{background:rgba(255,255,255,.05)}
+@media (hover:hover){
+  .update a:hover{background:rgba(255,255,255,.03)}
+  .update a:hover i,.updates-more:hover{color:var(--red)}
+}
+
+/* =========================================
+   v3: LIVE upcoming / past switch
+========================================= */
+.gig-tabs{display:inline-flex;gap:0;border:1px solid #2a2a2a}
+.gig-tab{background:none;border:0;padding:5px 10px;color:#777;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.16em;cursor:pointer}
+.gig-tab.is-on{background:#f3f3f3;color:#020202}
+.gigs.is-past .gig-date{color:#9a9a9a}
+.gig-cta.is-past{color:#777}
+
+/* =========================================
+   v3: ONE-TIME SIGN-UP POP-UP
+========================================= */
+.signal-popup{position:fixed;right:22px;bottom:22px;z-index:9000;width:min(380px,calc(100vw - 32px));border:1px solid #3a3a3a;background:rgba(2,2,2,.96);box-shadow:0 20px 80px rgba(0,0,0,.8);font-family:"IBM Plex Mono",monospace;transform:translateY(16px);opacity:0;transition:transform .25s,opacity .25s}
+.signal-popup.is-open{transform:none;opacity:1}
+.signal-popup .terminal-bar{display:flex;justify-content:space-between;align-items:center}
+.signal-popup .terminal-bar button{background:none;border:0;color:#cfcfcf;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;cursor:pointer;padding:4px}
+.signal-popup .terminal-bar button:hover{color:var(--red)}
+.popup-body{padding:18px 16px 16px}
+.popup-body p{margin:0 0 6px;font-size:11px;letter-spacing:.12em;color:#cfcfcf}
+.popup-body .signal-form{margin-top:14px}
+.popup-body .signal-fields{padding:4px 4px 4px 12px}
+.popup-body .formkit-input{font-size:12px;padding:9px 0}
+.popup-body .signal-submit>span{padding:10px 14px}
+.popup-body small{display:block;margin-top:10px;font-size:9px;letter-spacing:.14em;color:#666}
+.popup-body small a{color:#8a8a8a}
+
+/* =========================================
+   v3: phones
+========================================= */
+@media (max-width:800px){
+  .latest-grid{grid-template-columns:1fr;gap:26px}
+  .latest-art{max-width:420px}
+  .latest-actions .btn-solid,.latest-actions .btn-line{flex:1 1 auto;text-align:center;padding:13px 12px}
+  .store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .store-copy{padding:12px}
+  .store-buy{flex-direction:column;gap:6px}
+  .update a{grid-template-columns:auto 1fr;grid-template-areas:"time type" "text text";gap:6px 12px;padding:14px;font-size:11px}
+  .update time{grid-area:time}.update-type{grid-area:type;text-align:right}
+  .update-text{grid-area:text}.update i{display:none}
+  .update-list.show-older .update.is-older{display:block}
+  .gig-head{align-items:center}
+  .signal-popup{right:16px;left:16px;bottom:16px;width:auto}
+  .popup-body .signal-fields{flex-wrap:nowrap}
+  .popup-body .formkit-input{font-size:16px;flex-basis:auto;padding:8px 0}
+  .popup-body .signal-submit{width:auto}
+  /* menu: hide CONFESS on small phones so the menu fits */
+  .topbar nav{gap:10px}
+  /* enter page: 10 platform buttons as two rows of five */
+  .intro-socials{display:grid;grid-template-columns:repeat(5,36px);justify-content:center}
+}
+@media (max-width:420px){
+  .topbar nav .nav-confess{display:none}
+}

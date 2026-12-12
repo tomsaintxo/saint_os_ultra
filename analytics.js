@@ -40,6 +40,24 @@
       return send('social/' + slug(name) + '-enter-page', 'Social (enter page): ' + name);
     }
 
+    if ((a = t.closest('.store-item, .store-foot a'))) {
+      var item = a.dataset.item || 'store';
+      return send('store/' + slug(item), 'Store: ' + item);
+    }
+
+    if ((a = t.closest('[data-track]'))) {
+      return send(a.dataset.track, 'Latest release: ' + a.dataset.track);
+    }
+
+    if ((a = t.closest('.update a'))) {
+      var txt = (a.querySelector('.update-text') || {}).textContent || 'update';
+      return send('news/' + slug(txt), 'News: ' + txt.trim());
+    }
+
+    if ((a = t.closest('.gig-tab[data-view="past"]'))) {
+      return send('live-past-shows', 'Live: viewed past shows');
+    }
+
     if ((a = t.closest('.channels-list a'))) {
       var platform = a.textContent.replace(/^\s*\d+/, '').trim();
       return send('social/' + slug(platform), 'Social: ' + platform);
