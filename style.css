@@ -1033,3 +1033,13 @@ footer a:hover{color:var(--fg)}
   /* enter page: 11 buttons, six on the first row, the rest centred below */
   .intro-socials{display:flex;flex-wrap:wrap;justify-content:center;max-width:calc(6 * 36px + 5 * 7px);margin-left:auto;margin-right:auto}
 }
+
+
+/* v3: latest-release hover preview + centred blocks */
+.latest-art{position:relative}
+.latest-playing{position:absolute;left:12px;bottom:12px;padding:6px 9px;background:rgba(0,0,0,.75);border:1px solid var(--red);color:#f3f3f3;font:700 9px "IBM Plex Mono",monospace;letter-spacing:.18em;opacity:0;transition:opacity .2s}
+.latest-art.is-playing{border-color:var(--red)}
+.latest-art.is-playing .latest-playing{opacity:1}
+.latest-art.is-playing img{filter:none;transform:scale(1.03)}
+
+.latest-grid,.store-grid,.store-foot,.updates{margin-left:auto;margin-right:auto}

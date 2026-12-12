@@ -49,6 +49,39 @@
   }
 
 
+  /* ---------- 1b. LATEST RELEASE: hover preview ----------
+     Same as the releases under MUSIC: with a mouse, hovering the
+     artwork plays the preview; on phones a tap just opens the link. */
+
+  var latestArt = document.querySelector('.latest-art[data-audio]');
+  var previewEl = document.getElementById('preview');
+  var isTouchDevice = document.documentElement.classList.contains('touch') ||
+    window.matchMedia('(hover: none)').matches;
+
+  if (latestArt && previewEl && !isTouchDevice) {
+
+    latestArt.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      var site = document.getElementById('site');
+      if (!site || site.classList.contains('hidden')) return;
+      document.querySelectorAll('.release.active').forEach(function (c) { c.classList.remove('active'); });
+      previewEl.muted = false;
+      previewEl.src = latestArt.dataset.audio;
+      previewEl.volume = .52;
+      var playing = previewEl.play();
+      if (playing && playing.catch) playing.catch(function () {});
+      latestArt.classList.add('is-playing');
+    });
+
+    latestArt.addEventListener('pointerleave', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      previewEl.pause();
+      try { previewEl.currentTime = 0; } catch (e) {}
+      latestArt.classList.remove('is-playing');
+    });
+  }
+
+
   /* ---------- 2. NEWS: LOAD OLDER ---------- */
 
   var olderBtn = document.getElementById('olderBtn');
