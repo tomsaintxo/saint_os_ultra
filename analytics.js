@@ -46,7 +46,7 @@
     }
 
     if ((a = t.closest('[data-track]'))) {
-      return send(a.dataset.track, 'Latest release: ' + a.dataset.track);
+      return send(a.dataset.track, 'Click: ' + a.dataset.track);
     }
 
     if ((a = t.closest('.update a'))) {

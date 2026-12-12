@@ -1013,3 +1013,23 @@ footer a:hover{color:var(--fg)}
 @media (max-width:420px){
   .topbar nav .nav-confess{display:none}
 }
+
+
+/* =========================================
+   v3: CHURCH OF SIN (Discord)
+========================================= */
+.church{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 24px;margin-bottom:56px;padding:26px 24px;border:1px solid #2a2a2a;background:rgba(0,0,0,.5);transition:border-color .15s}
+.church-label{grid-column:1 / -1;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--red)}
+.church b{font-weight:900;font-size:clamp(34px,6vw,72px);letter-spacing:-.05em;line-height:.9;color:#f3f3f3}
+.church-cta{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#cfcfcf;white-space:nowrap;padding-bottom:6px}
+.church:active{border-color:var(--red)}
+@media (hover:hover){
+  .church:hover{border-color:#f3f3f3}
+  .church:hover .church-cta{color:var(--red)}
+}
+@media (max-width:800px){
+  .church{grid-template-columns:1fr;padding:20px 16px;margin-bottom:44px}
+  .church-cta{padding-bottom:0}
+  /* enter page: 11 buttons, six on the first row, the rest centred below */
+  .intro-socials{display:flex;flex-wrap:wrap;justify-content:center;max-width:calc(6 * 36px + 5 * 7px);margin-left:auto;margin-right:auto}
+}
